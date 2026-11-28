@@ -1,0 +1,17 @@
+# AI Use Levels trailer gate (plan row 1.90a): fails a pull request whose own commits carry a Claude
+# Co-Authored-By without a well formed AI-Use line and its AI-Use-Standing pointer.
+# The gate is gorfednet/.github's shared ai-use-trailers.yml; its rules are in
+# scripts/gates/check-ai-use-trailers.mjs there. Commits before 2026-11-22 are skipped.
+name: ai-use-trailers
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  trailers:
+    uses: gorfednet/.github/.github/workflows/ai-use-trailers.yml@main
+    # Public repository: the reusable always runs GitHub-hosted, free.
