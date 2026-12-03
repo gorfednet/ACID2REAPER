@@ -1,0 +1,285 @@
+{
+  "schema": "ai-credits/1",
+  "standard": "AI Use Levels 1.2",
+  "repo": "ACID2REAPER",
+  "ref": "origin/main",
+  "head": "fb4488c98887650cc16b296b321501ffa2d4571c",
+  "generated": "2026-12-03T00:05:35.186Z",
+  "firstCommit": {
+    "sha": "bf789b321a",
+    "date": "2026-03-22"
+  },
+  "command": "node scripts/ai-credits.mjs build --repo <clone> --ref origin/main --transcripts <index> --cursor-models scripts/data/cursor-models.json",
+  "script": "scripts/ai-credits.mjs",
+  "grades": {
+    "recorded": "A Co-Authored-By or AI-Use trailer on a commit, a commit the tool authored itself, or a Claude Code transcript whose model id and working folder match this repository.",
+    "stated": "The owner's own words, quoted and dated.",
+    "inferred": "A Cursor commit with no model, dated against the models Cursor offered around then. Ledger only. It never goes in a tag, because a tag has no way to say \"likely\"."
+  },
+  "counts": {
+    "commits": 14,
+    "toolMergeCommits": 0,
+    "plainMergeCommitsIgnored": 4,
+    "withToolTrailer": 10,
+    "withNoToolTrailer": 4
+  },
+  "tagTools": [
+    "Cursor",
+    "Claude Sonnet 5.5",
+    "Claude Haiku 5.5",
+    "Claude Opus 5.5"
+  ],
+  "order": "Commits that name the tool, then transcript responses, then name. It indicates the biggest hand without measuring it.",
+  "transcriptOnlyTools": [],
+  "tools": [
+    {
+      "tool": "Cursor",
+      "grade": "recorded",
+      "credited": true,
+      "commits": 4,
+      "firstSeen": "2026-08-28",
+      "lastSeen": "2026-08-28",
+      "evidence": [
+        {
+          "kind": "trailer",
+          "commits": 4,
+          "ofWhichMerges": 0,
+          "ofWhichAuthoredByTheTool": 0,
+          "first": "2026-08-28",
+          "last": "2026-08-28",
+          "shas": [
+            "076cab1607",
+            "02639f960f",
+            "e26b65fb21",
+            "ff8815dd8f"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "Claude Sonnet 5.5",
+      "grade": "recorded",
+      "credited": true,
+      "commits": 3,
+      "firstSeen": "2026-10-30",
+      "lastSeen": "2026-12-03",
+      "evidence": [
+        {
+          "kind": "trailer",
+          "commits": 3,
+          "ofWhichMerges": 0,
+          "ofWhichAuthoredByTheTool": 0,
+          "first": "2026-10-30",
+          "last": "2026-11-28",
+          "shas": [
+            "fb68f9ecdc",
+            "705f9e303c",
+            "b348d0c27f"
+          ]
+        },
+        {
+          "kind": "transcript",
+          "turns": 5,
+          "subagentTurns": 0,
+          "sessions": 2,
+          "first": "2026-12-03",
+          "last": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "tool": "Claude Haiku 5.5",
+      "grade": "recorded",
+      "credited": true,
+      "commits": 2,
+      "firstSeen": "2026-11-21",
+      "lastSeen": "2026-11-21",
+      "evidence": [
+        {
+          "kind": "trailer",
+          "commits": 2,
+          "ofWhichMerges": 0,
+          "ofWhichAuthoredByTheTool": 0,
+          "first": "2026-11-21",
+          "last": "2026-11-21",
+          "shas": [
+            "0b294aa8d1",
+            "1ce11f707d"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "Claude Opus 5.5",
+      "grade": "recorded",
+      "credited": true,
+      "commits": 1,
+      "firstSeen": "2026-10-20",
+      "lastSeen": "2026-10-20",
+      "evidence": [
+        {
+          "kind": "trailer",
+          "commits": 1,
+          "ofWhichMerges": 0,
+          "ofWhichAuthoredByTheTool": 0,
+          "first": "2026-10-20",
+          "last": "2026-10-20",
+          "shas": [
+            "2a665b0a46"
+          ]
+        },
+        {
+          "kind": "transcript",
+          "turns": 1,
+          "subagentTurns": 0,
+          "sessions": 1,
+          "first": "2026-10-20",
+          "last": "2026-10-20"
+        }
+      ]
+    }
+  ],
+  "stated": [],
+  "inferred": [
+    {
+      "grade": "inferred",
+      "tool": "Cursor",
+      "month": "2026-08",
+      "commits": 4,
+      "models": [
+        "Composer 2.5",
+        "Claude Opus 4.7",
+        "GPT-5.5",
+        "Claude Opus 4.8",
+        "Gemini 3.5 Flash",
+        "Claude Fable 5",
+        "Claude Sonnet 5",
+        "Grok 4.5",
+        "Grok 4.6",
+        "GPT-5.6 Sol",
+        "GPT-5.6 Terra",
+        "GPT-5.6 Luna",
+        "Claude Opus 5"
+      ],
+      "default": "Auto (Cursor Router; no specific model named)",
+      "source": "https://cursor.com/blog/grok-4-6",
+      "otherSources": [
+        "https://cursor.com/changelog/page/3",
+        "https://cursor.com/changelog/page/4"
+      ],
+      "note": "Grok 4.6 launched 2026-08-12. The August changelog entries name no models. The default carries over from the 2026-07-22 Cursor Router entry; no August page restates it.",
+      "basis": "Models Cursor had launched by the end of this month, from the pages listed. A commit may predate a model. Models with no dated launch are left out."
+    }
+  ],
+  "months": {
+    "2026-03": {
+      "commits": 3,
+      "commitsWithNoTool": 3,
+      "tools": {}
+    },
+    "2026-08": {
+      "commits": 4,
+      "commitsWithNoTool": 0,
+      "tools": {
+        "Cursor": 4
+      },
+      "inferred": {
+        "Cursor": [
+          "Composer 2.5",
+          "Claude Opus 4.7",
+          "GPT-5.5",
+          "Claude Opus 4.8",
+          "Gemini 3.5 Flash",
+          "Claude Fable 5",
+          "Claude Sonnet 5",
+          "Grok 4.5",
+          "Grok 4.6",
+          "GPT-5.6 Sol",
+          "GPT-5.6 Terra",
+          "GPT-5.6 Luna",
+          "Claude Opus 5"
+        ]
+      }
+    },
+    "2026-09": {
+      "commits": 1,
+      "commitsWithNoTool": 1,
+      "tools": {}
+    },
+    "2026-10": {
+      "commits": 2,
+      "commitsWithNoTool": 0,
+      "tools": {
+        "Claude Opus 5.5": 1,
+        "Claude Sonnet 5.5": 1
+      },
+      "transcripts": {
+        "Claude Opus 5.5": {
+          "turns": 1,
+          "subagentTurns": 0,
+          "sessions": 1
+        }
+      }
+    },
+    "2026-11": {
+      "commits": 4,
+      "commitsWithNoTool": 0,
+      "tools": {
+        "Claude Haiku 5.5": 2,
+        "Claude Sonnet 5.5": 2
+      }
+    },
+    "2026-12": {
+      "commits": 0,
+      "commitsWithNoTool": 0,
+      "tools": {},
+      "transcripts": {
+        "Claude Sonnet 5.5": {
+          "turns": 5,
+          "subagentTurns": 0,
+          "sessions": 2
+        }
+      }
+    }
+  },
+  "pages": {},
+  "pagesApproximate": false,
+  "pageBasis": null,
+  "transcripts": {
+    "read": true,
+    "indexedAt": "2026-12-03T00:04:35.747Z",
+    "allProjectsOnThisMac": {
+      "files": 5749,
+      "earliest": "2026-09-16"
+    },
+    "earliestForRepo": "2026-10-20",
+    "monthsWithClaudeTrailersAndNoTranscripts": [
+      "2026-11"
+    ]
+  },
+  "people": {
+    "humans": {},
+    "bots": {}
+  },
+  "harness": {},
+  "open": {
+    "unclassifiedCoAuthors": {},
+    "unversionedTrailers": {},
+    "conflictingTrailers": {},
+    "unknownModels": {},
+    "emptyGroups": []
+  },
+  "settled": {},
+  "limits": [
+    "Commits are every commit reachable from the ref, with dates converted to UTC. A plain merge (a pull request landing, or main merged in with no tool trailer) is counted apart and ignored.",
+    "A merge a tool wrote counts for the site. It lists no files, so it counts for no page. A commit with several trailers for one tool counts once. A commit a tool authored itself counts for that tool.",
+    "A commit with no tool trailer may still be tool-made. No tool is dropped because a later commit lacks a trailer.",
+    "A trailer names the session that committed. When a builder's branch is squashed back under the main session's trailer, the builder's model is missing from that commit.",
+    "A page is credited from commits that touched a file under its groups, at the path the file had in that commit. A pure rename credits nothing. A rename with edits credits the new path. A group should list old paths too.",
+    "An AI-Use trailer whose model disagrees with the commit's co-author credits nothing. It is listed under open.conflictingTrailers.",
+    "Transcripts are one Mac's Claude Code sessions in a folder of this repository or a worktree of it. The ledger keeps the largest count seen. They show a model worked in the repository. They don't show which page it touched or whether it wrote anything.",
+    "A model with transcripts and no trailer is credited only on a recorded decision (transcriptCredit). Sessions on another machine and in Cursor are missing. So is any worktree pruned before the first index run.",
+    "Order is by commits that name the tool. It indicates the biggest hand without measuring it. A squashed pull request counts once however large.",
+    "Tool use that leaves no trace (a chat window, a pasted answer, a design tool) is missing. It becomes a credit only when the owner states it."
+  ]
+}
