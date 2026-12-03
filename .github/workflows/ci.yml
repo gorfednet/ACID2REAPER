@@ -10,6 +10,8 @@ jobs:
   test:
     name: test (${{ matrix.os }}, ${{ matrix.python-version }})
     runs-on: ${{ matrix.runner || matrix.os }}
+    # Longest of the last 12 runs on main: 114 s (Windows, Python 3.9); macOS 49 s; Linux under 30 s.
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -49,6 +51,8 @@ jobs:
   # Style and generated-file checks; one platform is enough.
   lint:
     runs-on: ubuntu-latest
+    # Longest of the last 12 runs on main: 13 s.
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
 
@@ -68,6 +72,8 @@ jobs:
   # Smoke-test PyPI packaging (sdist + wheel) on one platform.
   package:
     runs-on: ubuntu-latest
+    # Longest of the last 12 runs on main: 28 s.
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
