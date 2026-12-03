@@ -34,7 +34,12 @@ jobs:
         run: python scripts/verify_changelog.py
 
       - name: Run tests
-        run: python -m pytest -q
+        run: python -m pytest -q --junitxml=pytest-junit.xml
+
+      # Same floor as CI's lowest leg. Linux runs 468 passed here.
+      - name: Assert executed-test floor
+        if: ${{ !cancelled() }}
+        run: python scripts/assert_tests_executed.py pytest-junit.xml --min 443
 
       - name: Build sdist and wheel
         run: python -m build

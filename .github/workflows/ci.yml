@@ -44,6 +44,13 @@ jobs:
           python -m pytest -q
           --cov=acid2reaper --cov-report=term-missing
           --cov-fail-under=75
+          --junitxml=pytest-junit.xml
+
+      # Floor: passed tests only, skips excluded. Lowest leg (Windows) runs 467 passed
+      # (459 on main plus the 8 floor-script tests); 443 is about 5 percent under.
+      - name: Assert executed-test floor
+        if: ${{ !cancelled() }}
+        run: python scripts/assert_tests_executed.py pytest-junit.xml --min 443
 
       - name: Check golden projects are up to date
         run: python scripts/update_goldens.py --check
