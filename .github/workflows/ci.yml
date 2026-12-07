@@ -8,12 +8,20 @@ on:
 
 jobs:
   test:
-    runs-on: ${{ matrix.os }}
+    name: test (${{ matrix.os }}, ${{ matrix.python-version }})
+    runs-on: ${{ matrix.runner || matrix.os }}
+    # Longest of the last 12 runs on main: 114 s (Windows, Python 3.9); macOS 49 s; Linux under 30 s.
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
         python-version: ["3.9", "3.11", "3.12", "3.13"]
+        include:
+          # ubuntu-latest (26.04) has no Python 3.9 build: this leg runs on 24.04 under its old check name.
+          - os: ubuntu-latest
+            python-version: "3.9"
+            runner: ubuntu-24.04
 
     steps:
       - uses: actions/checkout@v4
@@ -36,6 +44,13 @@ jobs:
           python -m pytest -q
           --cov=acid2reaper --cov-report=term-missing
           --cov-fail-under=75
+          --junitxml=pytest-junit.xml
+
+      # Floor: passed tests only, skips excluded. Lowest leg (Windows) runs 467 passed
+      # (459 on main plus the 8 floor-script tests); 443 is about 5 percent under.
+      - name: Assert executed-test floor
+        if: ${{ !cancelled() }}
+        run: python scripts/assert_tests_executed.py pytest-junit.xml --min 443
 
       - name: Check golden projects are up to date
         run: python scripts/update_goldens.py --check
@@ -43,6 +58,8 @@ jobs:
   # Style and generated-file checks; one platform is enough.
   lint:
     runs-on: ubuntu-latest
+    # Longest of the last 12 runs on main: 13 s.
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
 
@@ -62,6 +79,8 @@ jobs:
   # Smoke-test PyPI packaging (sdist + wheel) on one platform.
   package:
     runs-on: ubuntu-latest
+    # Longest of the last 12 runs on main: 28 s.
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
