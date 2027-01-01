@@ -1,0 +1,33 @@
+# Monthly updates for the pinned actions, everything grouped into one PR.
+# Security updates are grouped too and ignore the monthly schedule and the limit.
+
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+      day: monday
+    open-pull-requests-limit: 1
+    # Never pin a release under 7 days old. Security updates skip the wait.
+    cooldown:
+      default-days: 7
+    ignore:
+      # Our own shared workflows stay at @main.
+      - dependency-name: 'gorfednet/.github'
+      # Only release.yml uses this, and it runs on a tag, so a green PR proves nothing
+      # about a new major. Lift this once a release has been rehearsed.
+      - dependency-name: 'softprops/action-gh-release'
+        update-types: ['version-update:semver-major']
+    groups:
+      actions:
+        patterns:
+          - '*'
+        update-types:
+          - minor
+          - patch
+          - major
+      actions-security:
+        applies-to: security-updates
+        patterns:
+          - '*'
